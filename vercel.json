@@ -3,5 +3,16 @@
   "framework": "nextjs",
   "installCommand": "npm ci",
   "buildCommand": "next build",
-  "outputDirectory": ".next"
+  "outputDirectory": ".next",
+  "headers": [
+    {
+      "source": "/college/Aryan_Trivedi_Resume.pdf",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"Aryan_Trivedi_Resume.pdf\""
+        }
+      ]
+    }
+  ]
 }
