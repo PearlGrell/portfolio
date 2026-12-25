@@ -96,7 +96,8 @@ export default async function Home() {
           <p>
             I’ve been a software engineering intern there since September 2025. The app is in
             Flutter, on Supabase and PostgreSQL, and more than 20 on-site staff use it for inventory, finance and
-            project management.
+            project management. I also built an internal video platform there in TypeScript. It uses Claude and
+            ElevenLabs to turn scripts into finished reels.
           </p>
         </div>
         <div>
@@ -104,8 +105,10 @@ export default async function Home() {
           <p>B.Tech in computer science and engineering since August 2024. CGPA 9.13.</p>
           <h3>Palisadoes Foundation</h3>
           <p>
-            Open source contributor from June to August 2025. I wrote more than 15 unit and integration tests for
-            Talawa Admin.
+            Open source contributor in November and December 2025. I wrote more than 40 tests for Talawa Admin,
+            merged in two pull requests:{' '}
+            <a href="https://github.com/PalisadoesFoundation/talawa-admin/pull/4765">#4765</a> and{' '}
+            <a href="https://github.com/PalisadoesFoundation/talawa-admin/pull/4896">#4896</a>.
           </p>
           <h3>Certificate</h3>
           <ul>
