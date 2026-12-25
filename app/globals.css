@@ -119,6 +119,16 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   transition: left var(--t), top var(--t), opacity var(--t);
 }
 .project .arrow { position: absolute; display: none; }
+/* The second link of an open line. A line opens under the pointer at its top or bottom
+   edge, so the link keeps to the middle, where no click meant for the line can hit it. */
+.projects li { position: relative; }
+.live {
+  position: absolute; left: var(--gutter); top: calc(108 * var(--u)); padding: 0.3em 0; color: var(--white);
+  font-weight: 740; font-stretch: 78%; line-height: 1.2; text-decoration: underline 2px; text-underline-offset: 0.14em;
+  opacity: 0; visibility: hidden;
+}
+.project[data-open] + .live { opacity: 1; visibility: visible; transition: opacity 0.2s 0.2s, color 0.2s; }
+.project + .live:hover { color: var(--red); }
 .project .art {
   position: absolute; left: var(--gutter); right: var(--gutter); top: calc(128 * var(--u)); height: calc(212 * var(--u));
   opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s;
@@ -127,6 +137,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .project[data-open] h3 { font-size: calc(50 * var(--u)); font-weight: 860; font-stretch: 84%; top: calc(20 * var(--u)); }
 .project[data-open] p { opacity: 1; }
 .project[data-open] .art { opacity: 1; visibility: visible; transition: opacity 0.3s; }
+@media (max-width: 819.98px) { .project:has(+ .live) .art { top: calc(156 * var(--u)); height: calc(188 * var(--u)); } }
 @media (min-width: 820px) {
   .projects { height: calc(648 * var(--u)); }
   .project { height: calc(76 * var(--u)); }
@@ -144,6 +155,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   .project[data-open] p { left: var(--gutter); top: calc(146 * var(--u)); }
   .project[data-open] .arrow { opacity: 1; }
   .project:hover .arrow { translate: 18% -18%; }
+  .live { top: calc(184 * var(--u)); }
 }
 .art > svg { width: 100%; height: 100%; overflow: visible; }
 .page, .outline { object-position: left; }

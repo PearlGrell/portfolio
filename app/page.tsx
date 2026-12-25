@@ -10,7 +10,6 @@ import { awards, certificate, designs, email, links } from '@/lib/content'
 import { getStats } from '@/lib/stats'
 
 const results: [string, string?][] = [
-  ['Knight on LeetCode at ', '1922'],
   ['. Three stars on CodeChef at ', '1643'],
   ['. All India rank ', '34'],
   [' in the Naukri Engineer’s Ring of Honour 2025, and college champion in ', 'round\u00a01'],
@@ -20,6 +19,7 @@ const results: [string, string?][] = [
 
 export default async function Home() {
   const stats = await getStats()
+  const { badge, rating } = stats.contest
 
   return (
     <main>
@@ -67,7 +67,7 @@ export default async function Home() {
 
       <section className="results black" aria-label="Achievements">
         <InView as="p">
-          {results.map(([text, number], i) => (
+          {[[`${badge} on LeetCode at `, String(rating)] as const, ...results].map(([text, number], i) => (
             <span key={i}>{text}{number && <b data-text={number} style={{ '--i': i } as CSSProperties}>{number}</b>}</span>
           ))}
         </InView>

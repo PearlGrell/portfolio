@@ -100,12 +100,16 @@ function Program() {
   )
 }
 
-const projects = [
-  { name: 'Vibez', note: 'Music rooms with a DJ, in sync', url: `${github}/vibez/releases/latest`, art: <Levels /> },
-  { name: 'Marginalia', note: 'A book reader you can ask questions, offline', url: `${github}/marginalia`, art: <Page /> },
-  { name: 'The Archive', note: 'A blog for prose and poetry', url: 'https://the-archive.publicvm.com', art: <Verse /> },
-  { name: 'Synapse', note: 'A prompt, then an outline, then a draft', url: 'https://synapse-gen.duckdns.org', art: <Outline /> },
-  { name: 'XIV', note: 'My own language, in C++', url: `${github}/XIV`, art: <Program /> },
+/** Each line opens the code. Some have a second link, to the thing itself. */
+const projects: { name: string; note: string; code: string; art: ReactNode; live?: [label: string, url: string] }[] = [
+  { name: 'Vibez', note: 'Music rooms with a DJ, in sync', code: `${github}/vibez`, art: <Levels />,
+    live: ['Download the app', `${github}/vibez/releases/latest`] },
+  { name: 'Marginalia', note: 'A book reader you can ask questions, offline', code: `${github}/marginalia`, art: <Page /> },
+  { name: 'The Archive', note: 'A blog for prose and poetry', code: `${github}/the-archive`, art: <Verse />,
+    live: ['View live demo', 'https://the-archive.publicvm.com'] },
+  { name: 'Synapse', note: 'A prompt, then an outline, then a draft', code: `${github}/synapse`, art: <Outline />,
+    live: ['View live demo', 'https://synapse-gen.duckdns.org'] },
+  { name: 'XIV', note: 'My own language, in C++', code: `${github}/XIV`, art: <Program /> },
 ]
 
 /**
@@ -130,7 +134,7 @@ export function Projects() {
       {projects.map((p, i) => (
         <li key={p.name}>
           <a
-            href={p.url}
+            href={p.code}
             className="project"
             data-open={open === i || undefined}
             // Not pointerenter: that also fires when a line scrolls under a still pointer.
@@ -153,6 +157,7 @@ export function Projects() {
             </svg>
             <div className="art" aria-hidden="true">{p.art}</div>
           </a>
+          {p.live && <a href={p.live[1]} className="live" aria-label={`${p.live[0]}: ${p.name}`}>{p.live[0]}</a>}
         </li>
       ))}
     </ul>

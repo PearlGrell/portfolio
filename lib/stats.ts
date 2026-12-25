@@ -15,6 +15,7 @@ type Raw = {
   start: string
   end: string
   contributions: number
+  contest?: { rating: number; badge: string }
   open_source: { named: Record<string, number>; more_projects: number; more_prs: number }
   github: Record<string, number>
   leetcode: Record<string, number>
@@ -29,6 +30,7 @@ export type Stats = {
   active: number
   contributions: number
   submissions: number
+  contest: { rating: number; badge: string }
   merged: { name: string; count: number; url: string }[]
   mergedTotal: number
 }
@@ -63,6 +65,7 @@ function shape(raw: Raw): Stats {
     active: days.filter(([g, l]) => g || l).length,
     contributions: raw.contributions,
     submissions: days.reduce((n, [, l]) => n + l, 0),
+    contest: raw.contest ?? bundled.contest,
     merged,
     mergedTotal: merged.reduce((n, m) => n + m.count, 0),
   }
