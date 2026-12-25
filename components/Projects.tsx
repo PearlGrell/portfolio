@@ -101,10 +101,10 @@ function Program() {
 }
 
 const projects = [
-  { name: 'Vibez', note: 'Music rooms with a DJ, in sync', url: `${github}/vibez`, art: <Levels /> },
+  { name: 'Vibez', note: 'Music rooms with a DJ, in sync', url: `${github}/vibez/releases/latest`, art: <Levels /> },
   { name: 'Marginalia', note: 'A book reader you can ask questions, offline', url: `${github}/marginalia`, art: <Page /> },
-  { name: 'The Archive', note: 'A blog for prose and poetry', url: 'https://the-archive-sigma.vercel.app', art: <Verse /> },
-  { name: 'Synapse', note: 'A prompt, then an outline, then a draft', url: `${github}/Synapse`, art: <Outline /> },
+  { name: 'The Archive', note: 'A blog for prose and poetry', url: 'https://www.the-archive.publicvm.com', art: <Verse /> },
+  { name: 'Synapse', note: 'A prompt, then an outline, then a draft', url: 'https://synapse-gen.duckdns.org', art: <Outline /> },
   { name: 'XIV', note: 'My own language, in C++', url: `${github}/XIV`, art: <Program /> },
 ]
 
