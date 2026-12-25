@@ -15,6 +15,8 @@ type Raw = {
   start: string
   end: string
   contributions: number
+  /** Contributions in each calendar year the calendar can show. */
+  years?: Record<string, number>
   contest?: { rating: number; badge: string }
   open_source: { named: Record<string, number>; more_projects: number; more_prs: number }
   github: Record<string, number>
@@ -24,12 +26,21 @@ type Raw = {
 /** GitHub gives a level from 0 to 4, LeetCode a number of submissions. */
 export type Day = [github: number, leetcode: number]
 
-export type Stats = {
+/** A stretch of days the calendar can show. */
+export type Period = {
+  name: string
   start: string
   days: Day[]
+  /** Days the drawing leaves room for, so a year in progress keeps its scale. */
+  span: number
   active: number
   contributions: number
   submissions: number
+}
+
+export type Stats = {
+  /** The past year, then each calendar year, newest first. */
+  periods: Period[]
   contest: { rating: number; badge: string }
   merged: { name: string; count: number; url: string }[]
   mergedTotal: number
@@ -45,14 +56,28 @@ function mergedUrl(repo?: string) {
 }
 
 function shape(raw: Raw): Stats {
-  const start = Date.parse(raw.start)
-  const length = Math.round((Date.parse(raw.end) - start) / DAY) + 1
-  if (!(length > 0 && length < 800)) throw new Error('Unexpected date range')
-
-  const days = Array.from({ length }, (_, i): Day => {
-    const key = new Date(start + i * DAY).toISOString().slice(0, 10)
-    return [raw.github[key] ?? 0, raw.leetcode[key] ?? 0]
-  })
+  const count = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY) + 1
+  const period = (name: string, start: string, end: string, contributions: number, last = end): Period => {
+    const length = count(start, end)
+    if (!(length > 0 && length < 800)) throw new Error('Unexpected date range')
+    const days = Array.from({ length }, (_, i): Day => {
+      const key = new Date(Date.parse(start) + i * DAY).toISOString().slice(0, 10)
+      return [raw.github[key] ?? 0, raw.leetcode[key] ?? 0]
+    })
+    return {
+      name, start, days, contributions,
+      span: count(start, last),
+      active: days.filter(([g, l]) => g || l).length,
+      submissions: days.reduce((n, [, l]) => n + l, 0),
+    }
+  }
+  const years = Object.entries(raw.years ?? {})
+    .filter(([year]) => `${year}-01-01` <= raw.end)
+    .sort(([a], [b]) => Number(b) - Number(a))
+    .map(([year, contributions]) => {
+      const last = `${year}-12-31`
+      return period(year, `${year}-01-01`, raw.end < last ? raw.end : last, contributions, last)
+    })
   const { named, more_projects, more_prs } = raw.open_source
   const merged = Object.entries(named)
     .sort((a, b) => b[1] - a[1])
@@ -60,11 +85,7 @@ function shape(raw: Raw): Stats {
   merged.push({ name: `${WORDS[more_projects] ?? more_projects} more`, count: more_prs, url: mergedUrl() })
 
   return {
-    start: raw.start,
-    days,
-    active: days.filter(([g, l]) => g || l).length,
-    contributions: raw.contributions,
-    submissions: days.reduce((n, [, l]) => n + l, 0),
+    periods: [period('Past year', raw.start, raw.end, raw.contributions), ...years],
     contest: raw.contest ?? bundled.contest,
     merged,
     mergedTotal: merged.reduce((n, m) => n + m.count, 0),

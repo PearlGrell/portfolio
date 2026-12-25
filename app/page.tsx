@@ -5,7 +5,7 @@ import { Courses } from '@/components/Courses'
 import { FitType } from '@/components/FitType'
 import { InView } from '@/components/InView'
 import { Projects } from '@/components/Projects'
-import { Trace } from '@/components/Trace'
+import { Year } from '@/components/Year'
 import { awards, certificate, designs, email, links } from '@/lib/content'
 import { getStats } from '@/lib/stats'
 
@@ -41,13 +41,7 @@ export default async function Home() {
       </section>
 
       <section className="year paper" aria-labelledby="year">
-        <h2 id="year">Active {stats.active} of {stats.days.length} days</h2>
-        <p>
-          <span>Up is GitHub, {stats.contributions.toLocaleString('en-US')} contributions.</span>{' '}
-          Down is LeetCode, {stats.submissions.toLocaleString('en-US')} submissions.
-        </p>
-        <Trace start={stats.start} days={stats.days}
-          label={`Daily activity over the last year: ${stats.active} active days on GitHub or LeetCode`} />
+        <Year periods={stats.periods} />
       </section>
 
       <section className="open-source black" aria-labelledby="open-source">

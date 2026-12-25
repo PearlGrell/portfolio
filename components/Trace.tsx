@@ -8,7 +8,7 @@ const month = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC'
 const full = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' })
 
 /** A year as a seismograph: GitHub kicks up, LeetCode kicks down. */
-export function Trace({ start, days, label }: { start: string; days: Day[]; label: string }) {
+export function Trace({ start, days, span, label }: { start: string; days: Day[]; span: number; label: string }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const chosen = useRef<number | null>(null)
   const redraw = useRef<() => void>(() => {})
@@ -22,7 +22,7 @@ export function Trace({ start, days, label }: { start: string; days: Day[]; labe
     let head = still ? Infinity : 0
     let frame = 0
 
-    const months = days.flatMap((_, i) => {
+    const months = Array.from({ length: span }).flatMap((_, i) => {
       const date = new Date(first + i * DAY)
       return date.getUTCDate() === 1 ? [[i, month.format(date)] as const] : []
     })
@@ -37,7 +37,7 @@ export function Trace({ start, days, label }: { start: string; days: Day[]; labe
       const h = Math.round(height * scale)
       if (el.width !== w || el.height !== h) Object.assign(el, { width: w, height: h })
       const rows = width < 700 ? 2 : 1
-      const perRow = Math.ceil(days.length / rows)
+      const perRow = Math.ceil(span / rows)
       const step = width / perRow
       const block = height / rows
       const half = block * 0.42
@@ -82,9 +82,9 @@ export function Trace({ start, days, label }: { start: string; days: Day[]; labe
       seen.disconnect()
       const began = performance.now()
       const run = (now: number) => {
-        head = ((now - began) / 2400) * days.length
+        head = ((now - began) / 2400) * span
         draw()
-        if (head < days.length + 40) frame = requestAnimationFrame(run)
+        if (head < span + 40) frame = requestAnimationFrame(run)
       }
       frame = requestAnimationFrame(run)
     }, { threshold: 0.35 })
@@ -94,7 +94,7 @@ export function Trace({ start, days, label }: { start: string; days: Day[]; labe
       size.disconnect()
       seen.disconnect()
     }
-  }, [days, first])
+  }, [days, first, span])
 
   const pick = (i: number | null) => {
     if (i === chosen.current) return
@@ -105,7 +105,7 @@ export function Trace({ start, days, label }: { start: string; days: Day[]; labe
   const point = (e: React.PointerEvent) => {
     const r = canvas.current!.getBoundingClientRect()
     const rows = r.width < 700 ? 2 : 1
-    const perRow = Math.ceil(days.length / rows)
+    const perRow = Math.ceil(span / rows)
     const row = Math.min(rows - 1, Math.max(0, Math.floor(((e.clientY - r.top) / r.height) * rows)))
     const i = row * perRow + Math.floor(((e.clientX - r.left) / r.width) * perRow)
     pick(i >= 0 && i < days.length ? i : null)

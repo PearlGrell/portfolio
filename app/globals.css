@@ -207,13 +207,20 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 
 /* The year */
 .year { border-top: 2px solid var(--black); padding: calc(64 * var(--u)) 0 calc(44 * var(--u)); }
-.year h2, .year p { margin-left: var(--gutter); margin-right: var(--gutter); }
+.year h2, .year p, .years { margin-left: var(--gutter); margin-right: var(--gutter); }
 .year h2 { font-size: calc(36 * var(--u)); font-stretch: 80%; line-height: 1.05; margin-bottom: 0.25em; }
 .year p span { color: var(--deep-red); }
+.years { display: flex; flex-wrap: wrap; gap: 0 calc(22 * var(--u)); margin-top: calc(8 * var(--u)); }
+.years button {
+  font: inherit; font-size: 1.1em; font-weight: 740; font-stretch: 78%; color: inherit; background: none; border: 0; cursor: pointer;
+  padding: 0.3em 0; text-underline-offset: 0.14em; transition: color 0.2s;
+}
+.years button:hover, .years [aria-pressed='true'] { color: var(--deep-red); }
+.years [aria-pressed='true'] { text-decoration: underline 2px; }
 .year .reading { font-weight: 760; min-height: 1.38em; }
 .trace { display: block; width: 100%; height: calc(340 * var(--u)); margin-top: calc(20 * var(--u)); touch-action: pan-y; }
 @media (min-width: 820px) {
-  .year h2, .year p { margin-left: 54vw; }
+  .year h2, .year p, .years { margin-left: 54vw; }
   .year h2 { font-size: calc(40 * var(--u)); }
   .trace { height: calc(260 * var(--u)); }
 }
