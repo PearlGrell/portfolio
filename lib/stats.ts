@@ -29,6 +29,7 @@ export type Day = [github: number, leetcode: number]
 /** A stretch of days the calendar can show. */
 export type Period = {
   name: string
+  year: number
   start: string
   days: Day[]
   /** Days the drawing leaves room for, so a year in progress keeps its scale. */
@@ -39,7 +40,7 @@ export type Period = {
 }
 
 export type Stats = {
-  /** Each calendar year, newest first. The past year stands in if there are none. */
+  /** The calendar year before this one, then this one. */
   periods: Period[]
   contest: { rating: number; badge: string }
   merged: { name: string; count: number; url: string }[]
@@ -56,28 +57,28 @@ function mergedUrl(repo?: string) {
 }
 
 function shape(raw: Raw): Stats {
+  // The year turns with the date in India, even before the nightly numbers arrive.
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date())
+  const newYear = `${today.slice(0, 4)}-01-01`
+  const end = raw.end < newYear ? newYear : raw.end
+  const year = Number(end.slice(0, 4))
   const count = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / DAY) + 1
-  const period = (name: string, start: string, end: string, contributions: number, last = end): Period => {
-    const length = count(start, end)
-    if (!(length > 0 && length < 800)) throw new Error('Unexpected date range')
+  const period = (name: string, year: number): Period => {
+    const [start, last] = [`${year}-01-01`, `${year}-12-31`]
+    const length = count(start, end < last ? end : last)
+    if (!(length > 0 && length < 367)) throw new Error('Unexpected date range')
     const days = Array.from({ length }, (_, i): Day => {
       const key = new Date(Date.parse(start) + i * DAY).toISOString().slice(0, 10)
       return [raw.github[key] ?? 0, raw.leetcode[key] ?? 0]
     })
     return {
-      name, start, days, contributions,
+      name, year, start, days,
+      contributions: raw.years?.[year] ?? 0,
       span: count(start, last),
       active: days.filter(([g, l]) => g || l).length,
       submissions: days.reduce((n, [, l]) => n + l, 0),
     }
   }
-  const years = Object.entries(raw.years ?? {})
-    .filter(([year]) => `${year}-01-01` <= raw.end)
-    .sort(([a], [b]) => Number(b) - Number(a))
-    .map(([year, contributions]) => {
-      const last = `${year}-12-31`
-      return period(year, `${year}-01-01`, raw.end < last ? raw.end : last, contributions, last)
-    })
   const { named, more_projects, more_prs } = raw.open_source
   const merged = Object.entries(named)
     .sort((a, b) => b[1] - a[1])
@@ -85,7 +86,7 @@ function shape(raw: Raw): Stats {
   merged.push({ name: `${WORDS[more_projects] ?? more_projects} more`, count: more_prs, url: mergedUrl() })
 
   return {
-    periods: years.length ? years : [period('Past year', raw.start, raw.end, raw.contributions)],
+    periods: [period('Past year', year - 1), period(String(year), year)],
     contest: raw.contest ?? bundled.contest,
     merged,
     mergedTotal: merged.reduce((n, m) => n + m.count, 0),
