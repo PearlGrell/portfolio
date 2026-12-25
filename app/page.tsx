@@ -94,7 +94,7 @@ export default async function Home() {
         <div>
           <h2 id="about">Right now I’m building a construction ERP at Navicon Infraprojects.</h2>
           <p>
-            I’ve been a software engineering intern there since September 2025. The app is called Bautech. It’s in
+            I’ve been a software engineering intern there since September 2025. The app is in
             Flutter, on Supabase and PostgreSQL, and more than 20 on-site staff use it for inventory, finance and
             project management.
           </p>
