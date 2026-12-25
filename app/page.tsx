@@ -5,7 +5,7 @@ import { FitType } from '@/components/FitType'
 import { InView } from '@/components/InView'
 import { Projects } from '@/components/Projects'
 import { Trace } from '@/components/Trace'
-import { awards, certificates, designs, email, github, links } from '@/lib/content'
+import { awards, certificate, designs, email, links } from '@/lib/content'
 import { getStats } from '@/lib/stats'
 
 const results: [string, string?][] = [
@@ -22,7 +22,7 @@ export default async function Home() {
 
   return (
     <main>
-      <header className="hero paper" data-snap>
+      <header className="hero paper">
         <h1>
           <span className="sr">Aryan Trivedi</span>
           <FitType lines={['Aryan']} ratio={4.2} className="first" />
@@ -34,12 +34,12 @@ export default async function Home() {
         </nav>
       </header>
 
-      <section aria-labelledby="projects" data-snap>
+      <section aria-labelledby="projects" data-stick>
         <h2 id="projects" className="sr">Projects</h2>
         <Projects />
       </section>
 
-      <section className="year paper" data-snap aria-labelledby="year">
+      <section className="year paper" aria-labelledby="year">
         <h2 id="year">Active {stats.active} of {stats.days.length} days</h2>
         <p>
           <span>Up is GitHub, {stats.contributions.toLocaleString('en-US')} contributions.</span>{' '}
@@ -49,7 +49,7 @@ export default async function Home() {
           label={`Daily activity over the last year: ${stats.active} active days on GitHub or LeetCode`} />
       </section>
 
-      <section className="open-source black" data-snap aria-labelledby="open-source">
+      <section className="open-source black" aria-labelledby="open-source">
         <h2 id="open-source">{stats.mergedTotal} pull requests merged into other people’s projects</h2>
         <ul>
           {stats.merged.map((m) => (
@@ -72,7 +72,7 @@ export default async function Home() {
         </InView>
       </section>
 
-      <section className="designs paper" data-snap aria-labelledby="designs">
+      <section className="designs paper" aria-labelledby="designs">
         <h2 id="designs">Drawn<br />in Figma</h2>
         {designs.map((d) => (
           <InView key={d.slug} className={`sheet ${d.slug}`}>
@@ -84,7 +84,7 @@ export default async function Home() {
         ))}
       </section>
 
-      <section className="about paper" data-snap aria-labelledby="about">
+      <section className="about paper" aria-labelledby="about">
         <div>
           <h2 id="about">Right now I’m building a construction ERP at Navicon Infraprojects.</h2>
           <p>
@@ -108,16 +108,22 @@ export default async function Home() {
           </ul>
         </div>
         <div className="certificates">
-          <h3>Certificates from Amazon Web Services</h3>
+          <h3>Certificate</h3>
           <ul>
-            {certificates.map((c) => (
-              <li key={c.url}><a href={c.url}>{c.name}</a>{c.what && <span> {c.what}</span>}</li>
-            ))}
+            <li>
+              <a href={certificate.url}>{certificate.name}</a><span> {certificate.what}</span>
+              <details>
+                <summary>{certificate.courses.length} courses</summary>
+                <ul>
+                  {certificate.courses.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}
+                </ul>
+              </details>
+            </li>
           </ul>
         </div>
       </section>
 
-      <footer className="contact black" data-snap>
+      <footer className="contact black">
         <h2>Write to me about an app, a design or a language.</h2>
         <a className="address" href={`mailto:${email}`} aria-label={`Email ${email}`}>
           <FitType lines={['aryan.trivedi', '.official@gmail.com']} ratio={8.95} lazy className="wide-only" />
@@ -127,7 +133,6 @@ export default async function Home() {
           <CopyEmail />
           {links.map(([label, url]) => <a key={label} href={url}>{label}</a>)}
         </div>
-        <p><a href={`${github}/portfolio`}>The source is on GitHub.</a></p>
       </footer>
     </main>
   )

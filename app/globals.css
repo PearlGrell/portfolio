@@ -283,6 +283,12 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .about ul { padding-top: calc(8 * var(--u)); }
 .about .certificates { margin-top: calc(26 * var(--u)); }
 .about .certificates ul { padding-top: 0; }
+.about summary { width: max-content; cursor: pointer; padding: calc(5 * var(--u)) 0; font-stretch: 74%; list-style: none; }
+.about summary::-webkit-details-marker { display: none; }
+.about summary::before { content: '+'; display: inline-block; width: 1em; color: var(--deep-red); font-weight: 860; }
+.about details[open] summary::before { content: '\2212'; }
+.about summary:hover { color: var(--deep-red); }
+.about details ul { margin-left: 0.35em; padding-left: 1.1em; border-left: 2px solid var(--black); }
 .about li { font-weight: 620; padding: calc(5 * var(--u)) 0; }
 .about li a:hover { color: var(--deep-red); }
 .about li span { color: #515961; font-weight: 500; font-stretch: 72%; }
@@ -301,13 +307,12 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .address .fit { padding-bottom: calc(var(--cap) * 0.32); }
 .address .narrow-only { --cap: 15.6vw; }
 .address .wide-only { --cap: 10.5vw; }
-.row { display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)) calc(30 * var(--u)); margin: calc(34 * var(--u)) 0 calc(60 * var(--u)); }
+.row { display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)) calc(30 * var(--u)); margin: calc(34 * var(--u)) 0 calc(20 * var(--u)); }
 .row a, .row button {
   font: inherit; font-size: 1.1em; font-weight: 740; font-stretch: 78%; color: inherit; background: none; border: 0; cursor: pointer;
   text-decoration: underline 2px; text-underline-offset: 0.14em; padding: 0.2em 0; transition: color 0.2s, font-stretch 0.25s var(--out);
 }
 .row a:hover, .row button:hover { color: var(--red); font-stretch: 92%; }
-.contact > p { font-size: 0.85em; font-weight: 600; font-stretch: 72%; }
 @media (min-width: 820px) { .contact h2 { font-size: calc(34 * var(--u)); } }
 
 /* Where things wait before they come into view. Without scripts nothing waits. */

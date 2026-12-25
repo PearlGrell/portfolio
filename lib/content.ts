@@ -35,10 +35,13 @@ export const awards: { name: string; year?: string; file?: string }[] = [
 
 const coursera = 'https://www.coursera.org/account/accomplishments'
 
-/** A specialization by Amazon Web Services on Coursera, then the courses in it. */
-export const certificates: { name: string; what?: string; url: string }[] = [
-  { name: 'AWS Fundamentals', what: 'Specialization, 2026', url: `${coursera}/specialization/WO2OKMEOZARJ` },
-  { name: 'AWS Cloud Technical Essentials', url: `${coursera}/verify/BGL4G3IWTTQK` },
-  { name: 'Migrating to the AWS Cloud', url: `${coursera}/verify/K11IZ43BTJ6U` },
-  { name: 'Architecting Solutions on AWS', url: `${coursera}/verify/3P88QPCQTLUU` },
-]
+export const certificate = {
+  name: 'AWS Fundamentals',
+  what: 'Specialization by Amazon Web Services, 2026',
+  url: `${coursera}/specialization/WO2OKMEOZARJ`,
+  courses: [
+    ['AWS Cloud Technical Essentials', `${coursera}/verify/BGL4G3IWTTQK`],
+    ['Migrating to the AWS Cloud', `${coursera}/verify/K11IZ43BTJ6U`],
+    ['Architecting Solutions on AWS', `${coursera}/verify/3P88QPCQTLUU`],
+  ],
+}
