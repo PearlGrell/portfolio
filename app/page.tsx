@@ -5,7 +5,7 @@ import { FitType } from '@/components/FitType'
 import { InView } from '@/components/InView'
 import { Projects } from '@/components/Projects'
 import { Trace } from '@/components/Trace'
-import { awards, designs, email, github, links } from '@/lib/content'
+import { awards, certificates, designs, email, github, links } from '@/lib/content'
 import { getStats } from '@/lib/stats'
 
 const results: [string, string?][] = [
@@ -104,6 +104,14 @@ export default async function Home() {
           <ul>
             {awards.map((a) => (
               <li key={a.name}>{a.file ? <a href={a.file}>{a.name}</a> : a.name}{a.year && <span> {a.year}</span>}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="certificates">
+          <h3>Certificates from Amazon Web Services</h3>
+          <ul>
+            {certificates.map((c) => (
+              <li key={c.url}><a href={c.url}>{c.name}</a>{c.what && <span> {c.what}</span>}</li>
             ))}
           </ul>
         </div>
