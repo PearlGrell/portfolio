@@ -1,15 +1,16 @@
 # portfolio
 
-My site, built with Flutter for the web.
+My site, built with Next.js. It needs Node 20.9 or newer.
 
-    flutter run -d chrome
-    flutter test
-    flutter build web
+    npm install
+    npm run dev
 
-Copy and links live in `lib/data.dart`, and each part of the page is a file in `lib/sections`.
+Links, designs and awards are in `lib/content.ts`, projects in `components/Projects.tsx`, and the rest of the
+copy in `app/page.tsx`.
 
 The activity chart and pull request counts come from `stats/data.json` in
 [PearlGrell/PearlGrell](https://github.com/PearlGrell/PearlGrell), which updates every night. The copy in
-`assets/data/stats.json` is used when that can't be reached.
+`lib/stats.json` is used when that can't be reached.
 
-Set in [Anybody](https://github.com/etceteratype/anybody) (SIL Open Font License, in `assets/fonts`).
+Set in [Anybody](https://github.com/etceteratype/anybody) (SIL Open Font License, in `app/fonts`).
+`lib/anybody-metrics.json` holds the letter widths the large lettering needs.
