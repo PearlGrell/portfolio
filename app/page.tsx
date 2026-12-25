@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
 import { CopyEmail } from '@/components/CopyEmail'
+import { Courses } from '@/components/Courses'
 import { FitType } from '@/components/FitType'
 import { InView } from '@/components/InView'
 import { Projects } from '@/components/Projects'
@@ -110,12 +111,7 @@ export default async function Home() {
           <ul>
             <li>
               <a href={certificate.url}>{certificate.name}</a><span> {certificate.what}</span>
-              <details>
-                <summary>{certificate.courses.length} courses</summary>
-                <ul>
-                  {certificate.courses.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}
-                </ul>
-              </details>
+              <Courses courses={certificate.courses} />
             </li>
           </ul>
         </div>
