@@ -22,7 +22,7 @@ export default async function Home() {
 
   return (
     <main>
-      <header className="hero paper">
+      <header className="hero paper" data-snap>
         <h1>
           <span className="sr">Aryan Trivedi</span>
           <FitType lines={['Aryan']} ratio={4.2} className="first" />
@@ -34,12 +34,12 @@ export default async function Home() {
         </nav>
       </header>
 
-      <section aria-labelledby="projects">
+      <section aria-labelledby="projects" data-snap>
         <h2 id="projects" className="sr">Projects</h2>
         <Projects />
       </section>
 
-      <section className="year paper" aria-labelledby="year">
+      <section className="year paper" data-snap aria-labelledby="year">
         <h2 id="year">Active {stats.active} of {stats.days.length} days</h2>
         <p>
           <span>Up is GitHub, {stats.contributions.toLocaleString('en-US')} contributions.</span>{' '}
@@ -49,7 +49,7 @@ export default async function Home() {
           label={`Daily activity over the last year: ${stats.active} active days on GitHub or LeetCode`} />
       </section>
 
-      <section className="open-source black" aria-labelledby="open-source">
+      <section className="open-source black" data-snap aria-labelledby="open-source">
         <h2 id="open-source">{stats.mergedTotal} pull requests merged into other people’s projects</h2>
         <ul>
           {stats.merged.map((m) => (
@@ -57,7 +57,7 @@ export default async function Home() {
             <InView as="li" key={m.name}>
               <a href={m.url} style={{ '--root': Math.sqrt(m.count).toFixed(3) } as CSSProperties}
                 aria-label={`${m.name}, ${m.count} pull requests merged`}>
-                {m.name}<sup>{m.count}</sup>
+                <span data-text={m.name}>{m.name}</span><sup>{m.count}</sup>
               </a>
             </InView>
           ))}
@@ -67,12 +67,12 @@ export default async function Home() {
       <section className="results black" aria-label="Contests">
         <InView as="p">
           {results.map(([text, number], i) => (
-            <span key={i}>{text}{number && <b style={{ '--i': i } as CSSProperties}>{number}</b>}</span>
+            <span key={i}>{text}{number && <b data-text={number} style={{ '--i': i } as CSSProperties}>{number}</b>}</span>
           ))}
         </InView>
       </section>
 
-      <section className="designs paper" aria-labelledby="designs">
+      <section className="designs paper" data-snap aria-labelledby="designs">
         <h2 id="designs">Drawn<br />in Figma</h2>
         {designs.map((d) => (
           <InView key={d.slug} className={`sheet ${d.slug}`}>
@@ -84,7 +84,7 @@ export default async function Home() {
         ))}
       </section>
 
-      <section className="about paper" aria-labelledby="about">
+      <section className="about paper" data-snap aria-labelledby="about">
         <div>
           <h2 id="about">Right now I’m building a construction ERP at Navicon Infraprojects.</h2>
           <p>
@@ -109,7 +109,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="contact black">
+      <footer className="contact black" data-snap>
         <h2>Write to me about an app, a design or a language.</h2>
         <a className="address" href={`mailto:${email}`} aria-label={`Email ${email}`}>
           <FitType lines={['aryan.trivedi', '.official@gmail.com']} ratio={8.95} lazy className="wide-only" />
@@ -119,7 +119,7 @@ export default async function Home() {
           <CopyEmail />
           {links.map(([label, url]) => <a key={label} href={url}>{label}</a>)}
         </div>
-        <p>Set in Anybody. <a href={`${github}/portfolio`}>The source is on GitHub.</a></p>
+        <p><a href={`${github}/portfolio`}>The source is on GitHub.</a></p>
       </footer>
     </main>
   )
