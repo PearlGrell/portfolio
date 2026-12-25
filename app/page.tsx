@@ -64,12 +64,17 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section className="results black" aria-label="Contests">
+      <section className="results black" aria-label="Achievements">
         <InView as="p">
           {results.map(([text, number], i) => (
             <span key={i}>{text}{number && <b data-text={number} style={{ '--i': i } as CSSProperties}>{number}</b>}</span>
           ))}
         </InView>
+        <ul>
+          {awards.map((a) => (
+            <li key={a.name}>{a.file ? <a href={a.file}>{a.name}</a> : a.name}{a.year && <span> {a.year}</span>}</li>
+          ))}
+        </ul>
       </section>
 
       <section className="designs paper" aria-labelledby="designs">
@@ -101,13 +106,6 @@ export default async function Home() {
             Open source contributor from June to August 2025. I wrote more than 15 unit and integration tests for
             Talawa Admin.
           </p>
-          <ul>
-            {awards.map((a) => (
-              <li key={a.name}>{a.file ? <a href={a.file}>{a.name}</a> : a.name}{a.year && <span> {a.year}</span>}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="certificates">
           <h3>Certificate</h3>
           <ul>
             <li>
