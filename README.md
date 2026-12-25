@@ -1,16 +1,12 @@
-# portfolio
+# Aryan Trivedi
 
-My site, built with Next.js. It needs Node 20.9 or newer.
+My portfolio: the apps I've built, my open source work and designs, and a year of GitHub and LeetCode activity.
 
-    npm install
-    npm run dev
+**[aryantrivedi.tech](https://www.aryantrivedi.tech)**
 
-Links, designs and awards are in `lib/content.ts`, projects in `components/Projects.tsx`, and the rest of the
-copy in `app/page.tsx`.
+Built with Next.js and TypeScript, and set in [Anybody](https://github.com/etceteratype/anybody).
 
-The activity chart and pull request counts come from `stats/data.json` in
-[PearlGrell/PearlGrell](https://github.com/PearlGrell/PearlGrell), which updates every night. The copy in
-`lib/stats.json` is used when that can't be reached.
-
-Set in [Anybody](https://github.com/etceteratype/anybody) (SIL Open Font License, in `app/fonts`).
-`lib/anybody-metrics.json` holds the letter widths the large lettering needs.
+```
+npm install
+npm run dev
+```
