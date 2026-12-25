@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Trace } from '@/components/Trace'
 import type { Period } from '@/lib/stats'
 
-/** The activity calendar, for the past year or for one calendar year. */
+/** The activity calendar, one year at a time. */
 export function Year({ periods }: { periods: Period[] }) {
   const [chosen, setChosen] = useState(periods[0].name)
   const { name, start, days, span, active, contributions, submissions } = periods.find((p) => p.name === chosen) ?? periods[0]

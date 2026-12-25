@@ -39,7 +39,7 @@ export type Period = {
 }
 
 export type Stats = {
-  /** The past year, then each calendar year, newest first. */
+  /** Each calendar year, newest first. The past year stands in if there are none. */
   periods: Period[]
   contest: { rating: number; badge: string }
   merged: { name: string; count: number; url: string }[]
@@ -85,7 +85,7 @@ function shape(raw: Raw): Stats {
   merged.push({ name: `${WORDS[more_projects] ?? more_projects} more`, count: more_prs, url: mergedUrl() })
 
   return {
-    periods: [period('Past year', raw.start, raw.end, raw.contributions), ...years],
+    periods: years.length ? years : [period('Past year', raw.start, raw.end, raw.contributions)],
     contest: raw.contest ?? bundled.contest,
     merged,
     mergedTotal: merged.reduce((n, m) => n + m.count, 0),
