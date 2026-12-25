@@ -291,7 +291,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 }
 
 /* About */
-.about { padding: calc(56 * var(--u)) var(--gutter) calc(80 * var(--u)); }
+.about { padding: calc(56 * var(--u)) var(--gutter) calc(36 * var(--u)); }
 .about h2 { font-size: calc(38 * var(--u)); font-stretch: 76%; line-height: 1.03; margin-bottom: calc(18 * var(--u)); text-wrap: wrap; }
 .about p { max-width: 27em; }
 .about div + div { margin-top: calc(44 * var(--u)); }
