@@ -5,7 +5,7 @@ import 'package:http/http.dart' as http;
 
 const email = 'aryan.trivedi.official@gmail.com';
 const github = 'https://github.com/PearlGrell';
-const resume = 'public/pdfs/resume.pdf';
+const resume = 'Aryan_Trivedi_Resume.pdf';
 
 const links = [
   ('Resume', resume),

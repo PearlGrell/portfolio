@@ -20,16 +20,16 @@ class About extends StatelessWidget {
       ConstrainedBox(
         constraints: BoxConstraints(maxWidth: s.small(19) * 26),
         child: Text(
-          'I’ve been a software engineering intern there since September 2025. The app is in Flutter and covers '
-          'inventory, finance and project management. Behind it are Supabase and PostgreSQL, with role-based '
-          'access and real-time sync.',
+          'I’ve been a software engineering intern there since September 2025. The app is called Bautech. '
+          'It’s in Flutter, on Supabase and PostgreSQL, and more than 20 on-site staff use it for inventory, '
+          'finance and project management.',
           style: body,
         ),
       ),
     ]);
     final before = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      _entry(s, body, 'IIIT Ranchi', 'B.Tech in computer science and engineering since August 2024. CGPA 9.22.'),
-      _entry(s, body, 'Palisadoes Foundation', 'Open source contributor. I wrote unit and integration tests that took two UI components to 100% coverage.'),
+      _entry(s, body, 'IIIT Ranchi', 'B.Tech in computer science and engineering since August 2024. CGPA 9.13.'),
+      _entry(s, body, 'Palisadoes Foundation', 'Open source contributor from June to August 2025. I wrote more than 15 unit and integration tests for Talawa Admin.'),
       SizedBox(height: 12 * s.u),
       for (final (name, year, file) in awards) _award(s, name, year, file),
     ]);
