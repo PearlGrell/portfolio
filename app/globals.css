@@ -285,12 +285,32 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .about div + div { margin-top: calc(44 * var(--u)); }
 .about h3 { font-size: calc(24 * var(--u)); font-weight: 780; font-stretch: 84%; line-height: 1.1; margin-bottom: 0.2em; }
 .about h3 ~ p { margin-bottom: calc(22 * var(--u)); }
-.about summary { width: max-content; cursor: pointer; padding: calc(5 * var(--u)) 0; font-stretch: 74%; list-style: none; }
-.about summary::-webkit-details-marker { display: none; }
-.about summary::before { content: '+'; display: inline-block; width: 1em; color: var(--deep-red); font-weight: 860; }
-.about details[open] summary::before { content: '\2212'; }
-.about summary:hover { color: var(--deep-red); }
-.about details ul { margin-left: 0.35em; padding-left: 1.1em; border-left: 2px solid var(--black); }
+.courses button {
+  position: relative; display: block; font: inherit; font-weight: 620; font-stretch: 74%; color: inherit;
+  background: none; border: 0; cursor: pointer; padding: calc(5 * var(--u)) 0 calc(5 * var(--u)) 1.1em; transition: color 0.2s;
+}
+.courses button:hover { color: var(--deep-red); }
+/* A plus whose upright turns down to make a minus. */
+.courses button::before, .courses button::after {
+  content: ''; position: absolute; left: 0; top: 50%; width: 0.64em; height: 2.5px; margin-top: -1px;
+  background: var(--deep-red); transition: rotate 0.32s var(--out);
+}
+.courses button::after { rotate: 90deg; }
+.courses[data-open] button::after { rotate: 0deg; }
+.fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.32s var(--in-out), visibility 0s 0.32s; }
+.courses[data-open] .fold { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.42s var(--out), visibility 0s; }
+.fold ul { position: relative; min-height: 0; overflow: hidden; padding-left: 1.1em; }
+.fold ul::before {
+  content: ''; position: absolute; left: 0.25em; top: 0; bottom: 0; width: 2px; background: var(--black);
+  transform-origin: top; scale: 1 0; transition: scale 0.25s var(--in-out);
+}
+.courses[data-open] ul::before { scale: 1; transition: scale 0.55s var(--out); }
+.fold li { opacity: 0; translate: -0.9em 0; transition: opacity 0.15s, translate 0.25s; }
+.courses[data-open] li { opacity: 1; translate: 0; transition: opacity 0.3s calc(0.08s + var(--i) * 0.07s), translate 0.45s calc(0.08s + var(--i) * 0.07s) var(--out); }
+@media (scripting: none) {
+  .fold { grid-template-rows: 1fr; visibility: visible; }
+  .fold li { opacity: 1; translate: 0; }
+}
 .about li { font-weight: 620; padding: calc(5 * var(--u)) 0; }
 .about li a:hover { color: var(--deep-red); }
 .about li span { color: #515961; font-weight: 500; font-stretch: 72%; }
