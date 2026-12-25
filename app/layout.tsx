@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { SmoothScroll } from '@/components/SmoothScroll'
 import './globals.css'
 
 const anybody = localFont({
@@ -26,7 +27,10 @@ export const viewport: Viewport = { themeColor: '#e9ecef' }
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${anybody.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <SmoothScroll />
+      </body>
     </html>
   )
 }

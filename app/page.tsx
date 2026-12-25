@@ -5,7 +5,7 @@ import { FitType } from '@/components/FitType'
 import { InView } from '@/components/InView'
 import { Projects } from '@/components/Projects'
 import { Trace } from '@/components/Trace'
-import { awards, designs, email, github, links } from '@/lib/content'
+import { awards, certificate, designs, email, links } from '@/lib/content'
 import { getStats } from '@/lib/stats'
 
 const results: [string, string?][] = [
@@ -34,7 +34,7 @@ export default async function Home() {
         </nav>
       </header>
 
-      <section aria-labelledby="projects">
+      <section aria-labelledby="projects" data-stick>
         <h2 id="projects" className="sr">Projects</h2>
         <Projects />
       </section>
@@ -57,19 +57,24 @@ export default async function Home() {
             <InView as="li" key={m.name}>
               <a href={m.url} style={{ '--root': Math.sqrt(m.count).toFixed(3) } as CSSProperties}
                 aria-label={`${m.name}, ${m.count} pull requests merged`}>
-                {m.name}<sup>{m.count}</sup>
+                <span data-text={m.name}>{m.name}</span><sup>{m.count}</sup>
               </a>
             </InView>
           ))}
         </ul>
       </section>
 
-      <section className="results black" aria-label="Contests">
+      <section className="results black" aria-label="Achievements">
         <InView as="p">
           {results.map(([text, number], i) => (
-            <span key={i}>{text}{number && <b style={{ '--i': i } as CSSProperties}>{number}</b>}</span>
+            <span key={i}>{text}{number && <b data-text={number} style={{ '--i': i } as CSSProperties}>{number}</b>}</span>
           ))}
         </InView>
+        <ul>
+          {awards.map((a) => (
+            <li key={a.name}>{a.file ? <a href={a.file}>{a.name}</a> : a.name}{a.year && <span> {a.year}</span>}</li>
+          ))}
+        </ul>
       </section>
 
       <section className="designs paper" aria-labelledby="designs">
@@ -101,10 +106,17 @@ export default async function Home() {
             Open source contributor from June to August 2025. I wrote more than 15 unit and integration tests for
             Talawa Admin.
           </p>
+          <h3>Certificate</h3>
           <ul>
-            {awards.map((a) => (
-              <li key={a.name}>{a.file ? <a href={a.file}>{a.name}</a> : a.name}{a.year && <span> {a.year}</span>}</li>
-            ))}
+            <li>
+              <a href={certificate.url}>{certificate.name}</a><span> {certificate.what}</span>
+              <details>
+                <summary>{certificate.courses.length} courses</summary>
+                <ul>
+                  {certificate.courses.map(([name, url]) => <li key={url}><a href={url}>{name}</a></li>)}
+                </ul>
+              </details>
+            </li>
           </ul>
         </div>
       </section>
@@ -119,7 +131,6 @@ export default async function Home() {
           <CopyEmail />
           {links.map(([label, url]) => <a key={label} href={url}>{label}</a>)}
         </div>
-        <p>Set in Anybody. <a href={`${github}/portfolio`}>The source is on GitHub.</a></p>
       </footer>
     </main>
   )

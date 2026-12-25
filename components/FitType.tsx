@@ -61,7 +61,11 @@ export function FitType({ lines, ratio, plate, lazy, className = '' }: Props) {
         })
         const widths = fit(text, width / em, want)
         for (const letters of plates) {
-          letters.forEach((l, i) => (l.style.fontStretch = `${widths[i].toFixed(2)}%`))
+          letters.forEach((l, i) => {
+            // Quarter steps let the browser reuse letters it has already drawn.
+            const width = `${Math.round(widths[i] * 4) / 4}%`
+            if (l.style.fontStretch !== width) l.style.fontStretch = width
+          })
         }
       })
     }

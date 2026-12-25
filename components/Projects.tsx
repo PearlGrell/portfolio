@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { github } from '@/lib/content'
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties
@@ -115,16 +115,26 @@ const projects = [
 export function Projects() {
   const [open, setOpen] = useState(0)
   const openAtPress = useRef(0)
+  const list = useRef<HTMLUListElement>(null)
+
+  // The drawings rest while the list is off screen.
+  useEffect(() => {
+    const el = list.current!
+    const seen = new IntersectionObserver(([e]) => el.toggleAttribute('data-away', !e.isIntersecting), { rootMargin: '-2px' })
+    seen.observe(el)
+    return () => seen.disconnect()
+  }, [])
 
   return (
-    <ul className="projects paper">
+    <ul ref={list} className="projects paper">
       {projects.map((p, i) => (
         <li key={p.name}>
           <a
             href={p.url}
             className="project"
             data-open={open === i || undefined}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setOpen(i)}
+            // Not pointerenter: that also fires when a line scrolls under a still pointer.
+            onPointerMove={(e) => e.pointerType === 'mouse' && setOpen(i)}
             onPointerDown={() => (openAtPress.current = open)}
             onFocus={() => setOpen(i)}
             onClick={(e) => {

@@ -29,6 +29,17 @@ export const designs = [
 export const awards: { name: string; year?: string; file?: string }[] = [
   { name: 'Reliance Undergraduate Scholarship', year: '2024' },
   { name: 'Appinventiv Eduboost Scholarship', year: '2024', file: '/certificates/appinventiv.pdf' },
-  { name: 'Internlay, winner', file: '/certificates/internlay.pdf' },
-  { name: 'Valentine Me web contest, winner', file: '/certificates/valentine-me.pdf' },
 ]
+
+const coursera = 'https://www.coursera.org/account/accomplishments'
+
+export const certificate = {
+  name: 'AWS Fundamentals',
+  what: 'Specialization by Amazon Web Services, 2026',
+  url: `${coursera}/specialization/WO2OKMEOZARJ`,
+  courses: [
+    ['AWS Cloud Technical Essentials', `${coursera}/verify/BGL4G3IWTTQK`],
+    ['Migrating to the AWS Cloud', `${coursera}/verify/K11IZ43BTJ6U`],
+    ['Architecting Solutions on AWS', `${coursera}/verify/3P88QPCQTLUU`],
+  ],
+}

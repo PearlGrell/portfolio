@@ -22,14 +22,20 @@ export function Trace({ start, days, label }: { start: string; days: Day[]; labe
     let head = still ? Infinity : 0
     let frame = 0
 
+    const months = days.flatMap((_, i) => {
+      const date = new Date(first + i * DAY)
+      return date.getUTCDate() === 1 ? [[i, month.format(date)] as const] : []
+    })
+    const css = getComputedStyle(el)
+    const [ink, red, family] = [css.color, css.getPropertyValue('--red'), css.fontFamily]
+    let width = 0
+    let height = 0
+
     const draw = () => {
-      const { width, height } = el.getBoundingClientRect()
       const scale = Math.min(devicePixelRatio, 3)
       const w = Math.round(width * scale)
       const h = Math.round(height * scale)
       if (el.width !== w || el.height !== h) Object.assign(el, { width: w, height: h })
-      const css = getComputedStyle(el)
-      const [ink, red] = [css.color, css.getPropertyValue('--red')]
       const rows = width < 700 ? 2 : 1
       const perRow = Math.ceil(days.length / rows)
       const step = width / perRow
@@ -37,7 +43,7 @@ export function Trace({ start, days, label }: { start: string; days: Day[]; labe
       const half = block * 0.42
       g.setTransform(scale, 0, 0, scale, 0, 0)
       g.clearRect(0, 0, width, height)
-      g.font = `600 14px ${css.fontFamily}`
+      g.font = `600 14px ${family}`
       g.fontStretch = 'condensed'
       g.textBaseline = 'top'
 
@@ -57,13 +63,18 @@ export function Trace({ start, days, label }: { start: string; days: Day[]; labe
         g.fillRect(x, mid - 1, step + 0.5, 2)
         g.fillRect(x, mid, bar, down)
         if (i === chosen.current) g.fillRect(x + bar / 2 - 0.75, mid - half, 1.5, half * 2)
-        const date = new Date(first + i * DAY)
-        if (date.getUTCDate() === 1 && x < width - 34) g.fillText(month.format(date), x + 3, mid + half + 3)
+      }
+      for (const [i, name] of months) {
+        const x = (i % perRow) * step
+        if (i < head && x < width - 34) g.fillText(name, x + 3, (Math.floor(i / perRow) + 0.5) * block + half + 3)
       }
     }
     redraw.current = draw
 
-    const size = new ResizeObserver(draw)
+    const size = new ResizeObserver(() => {
+      ;({ width, height } = el.getBoundingClientRect())
+      draw()
+    })
     size.observe(el)
     document.fonts.ready.then(draw)
     const seen = new IntersectionObserver(([e]) => {

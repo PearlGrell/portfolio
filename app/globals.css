@@ -56,7 +56,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 /* Lettering that fills its line. --cap is the cap height. */
 .fit { display: block; touch-action: pan-y; }
 .fit-line {
-  display: block; position: relative; height: var(--cap);
+  display: block; position: relative; height: var(--cap); contain: size layout;
   font-size: calc(var(--cap) / 0.675); font-weight: 900; line-height: 0.675;
 }
 .fit-line + .fit-line { margin-top: calc(var(--cap) * 0.5); }
@@ -98,12 +98,14 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   .hero nav a { font-size: clamp(15px, calc(var(--h) * 0.028), 26px); padding: 0.22em 0; line-height: 1.2; }
 }
 
-/* Projects */
+/* Projects. The height is fixed, so opening a line never lays out the page around it. */
+.projects { height: calc(628 * var(--u)); contain: strict; }
+.projects[data-away] *, .projects[data-away] *::after { animation-play-state: paused !important; }
 .project {
-  --t: 0.48s var(--in-out);
+  --t: 0.36s var(--in-out);
   display: block; position: relative; overflow: hidden; text-decoration: none;
   height: calc(64 * var(--u)); border-top: 2px solid var(--black);
-  transition: height var(--t), background-color var(--t), color var(--t);
+  transition: height var(--t), background-color var(--t), color 0s 0.13s;
 }
 .project:focus-visible { outline-offset: -6px; }
 .project h3 {
@@ -119,13 +121,14 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .project .arrow { position: absolute; display: none; }
 .project .art {
   position: absolute; left: var(--gutter); right: var(--gutter); top: calc(128 * var(--u)); height: calc(212 * var(--u));
-  opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0.3s;
+  opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s;
 }
 .project[data-open] { height: calc(372 * var(--u)); background: var(--black); color: var(--white); }
 .project[data-open] h3 { font-size: calc(50 * var(--u)); font-weight: 860; font-stretch: 84%; top: calc(20 * var(--u)); }
 .project[data-open] p { opacity: 1; }
-.project[data-open] .art { opacity: 1; visibility: visible; }
+.project[data-open] .art { opacity: 1; visibility: visible; transition: opacity 0.3s; }
 @media (min-width: 820px) {
+  .projects { height: calc(648 * var(--u)); }
   .project { height: calc(76 * var(--u)); }
   .project h3 { font-size: calc(48 * var(--u)); top: calc(9 * var(--u)); }
   .project p { left: 54vw; top: calc(25 * var(--u)); width: calc(430 * var(--u)); opacity: 1; }
@@ -153,7 +156,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
     level var(--beat) calc(0.5s + var(--i) * 18ms) ease-in-out infinite alternate;
 }
 [data-open] .levels .kick { animation: rise 0.5s var(--out) backwards, kick 0.5s 0.5s ease-out infinite; }
-@keyframes rise { from { transform: scaleY(0); } }
+@keyframes rise { from { scale: 1 0; } }
 @keyframes level { to { transform: scaleY(var(--low)); } }
 @keyframes kick { to { transform: scaleY(0.4); } }
 
@@ -169,7 +172,8 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .verse { height: 100%; display: grid; grid-auto-rows: 1fr; align-items: center; }
 .verse i { height: 30%; width: var(--w); margin-left: var(--x); background: var(--white); position: relative; }
 .verse .gap { visibility: hidden; }
-.verse i:last-child::after { content: ''; position: absolute; left: calc(100% + 8px); top: -70%; width: 3px; height: 240%; background: var(--red); animation: blink 1s steps(1) infinite; }
+.verse i:last-child::after { content: ''; position: absolute; left: calc(100% + 8px); top: -70%; width: 3px; height: 240%; background: var(--red); }
+[data-open] .verse i:last-child::after { animation: blink 1s steps(1) infinite; }
 [data-open] .verse i { animation: prose 0.6s calc(0.45s + var(--i) * 0.08s) var(--in-out) backwards; }
 @keyframes prose { from { width: 100%; margin-left: 0; visibility: visible; } to { visibility: visible; } }
 @keyframes blink { 55% { opacity: 0; } }
@@ -211,7 +215,13 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .open-source a {
   font-size: max(calc(19 * var(--u) * var(--root)), calc(32 * var(--u)));
   font-weight: 680; font-stretch: 74%; line-height: 1; white-space: nowrap; text-decoration: none;
-  transition: color 0.22s, font-weight 0.9s var(--out);
+  transition: color 0.22s;
+}
+/* The name thickens inside its final width, so its neighbours stay put. */
+.open-source a span { position: relative; display: inline-block; -webkit-text-fill-color: transparent; }
+.open-source a span::after {
+  content: attr(data-text); content: attr(data-text) / ''; position: absolute; left: 0; top: 0; -webkit-text-fill-color: currentColor;
+  transition: font-weight 0.9s var(--out);
 }
 .open-source a:hover { color: var(--red); }
 .open-source sup { font-size: max(0.42em, 16px); font-weight: 760; font-stretch: 80%; color: var(--mute); vertical-align: top; line-height: 1.1; margin-left: 0.16em; }
@@ -225,11 +235,20 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   .open-source a { font-size: max(calc(34 * var(--u) * var(--root)), calc(54 * var(--u))); }
 }
 
-/* Results. The numbers widen as they are read. */
+/* Results. The numbers widen as they are read, inside the room they will need, so no line rewraps. */
 .results { padding: calc(20 * var(--u)) var(--gutter) calc(90 * var(--u)); }
 .results p { font-size: calc(33 * var(--u)); font-weight: 520; font-stretch: 72%; line-height: 1.2; }
-.results b { font-weight: 860; font-stretch: 138%; transition: font-stretch 0.9s calc(var(--i) * 0.3s) var(--out); }
+.results b { position: relative; display: inline-block; font-weight: 860; font-stretch: 138%; color: transparent; }
+.results b::after {
+  content: attr(data-text); content: attr(data-text) / ''; position: absolute; left: 0; top: 0; color: var(--white);
+  transition: font-stretch 0.9s calc(var(--i) * 0.3s) var(--out);
+}
+.results ul { margin-top: calc(34 * var(--u)); display: grid; gap: calc(9 * var(--u)) calc(40 * var(--u)); }
+.results li { font-size: 1.1em; font-weight: 620; }
+.results li a:hover { color: var(--red); }
+.results li span { color: var(--mute); font-weight: 500; }
 @media (min-width: 820px) {
+  .results ul { grid-template-columns: max-content max-content; margin-top: calc(48 * var(--u)); }
   .results { padding-left: 20vw; }
   .results p { font-size: calc(50 * var(--u)); }
 }
@@ -266,7 +285,12 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .about div + div { margin-top: calc(44 * var(--u)); }
 .about h3 { font-size: calc(24 * var(--u)); font-weight: 780; font-stretch: 84%; line-height: 1.1; margin-bottom: 0.2em; }
 .about h3 ~ p { margin-bottom: calc(22 * var(--u)); }
-.about ul { padding-top: calc(8 * var(--u)); }
+.about summary { width: max-content; cursor: pointer; padding: calc(5 * var(--u)) 0; font-stretch: 74%; list-style: none; }
+.about summary::-webkit-details-marker { display: none; }
+.about summary::before { content: '+'; display: inline-block; width: 1em; color: var(--deep-red); font-weight: 860; }
+.about details[open] summary::before { content: '\2212'; }
+.about summary:hover { color: var(--deep-red); }
+.about details ul { margin-left: 0.35em; padding-left: 1.1em; border-left: 2px solid var(--black); }
 .about li { font-weight: 620; padding: calc(5 * var(--u)) 0; }
 .about li a:hover { color: var(--deep-red); }
 .about li span { color: #515961; font-weight: 500; font-stretch: 72%; }
@@ -284,19 +308,18 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .address .fit { padding-bottom: calc(var(--cap) * 0.32); }
 .address .narrow-only { --cap: 15.6vw; }
 .address .wide-only { --cap: 10.5vw; }
-.row { display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)) calc(30 * var(--u)); margin: calc(34 * var(--u)) 0 calc(60 * var(--u)); }
+.row { display: flex; flex-wrap: wrap; gap: calc(10 * var(--u)) calc(30 * var(--u)); margin: calc(34 * var(--u)) 0 calc(20 * var(--u)); }
 .row a, .row button {
   font: inherit; font-size: 1.1em; font-weight: 740; font-stretch: 78%; color: inherit; background: none; border: 0; cursor: pointer;
   text-decoration: underline 2px; text-underline-offset: 0.14em; padding: 0.2em 0; transition: color 0.2s, font-stretch 0.25s var(--out);
 }
 .row a:hover, .row button:hover { color: var(--red); font-stretch: 92%; }
-.contact > p { font-size: 0.85em; font-weight: 600; font-stretch: 72%; }
 @media (min-width: 820px) { .contact h2 { font-size: calc(34 * var(--u)); } }
 
 /* Where things wait before they come into view. Without scripts nothing waits. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .open-source li:not([data-in]) a { font-weight: 260; }
-  .results p:not([data-in]) b { font-stretch: 50%; }
+  .open-source li:not([data-in]) a span::after { font-weight: 260; }
+  .results p:not([data-in]) b::after { font-stretch: 50%; }
   .sheet:not([data-in]) { rotate: calc(var(--turn) * 7); translate: 0 9vw; }
 }
 @media (prefers-reduced-motion: reduce) {
