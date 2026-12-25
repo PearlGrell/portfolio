@@ -1,5 +1,5 @@
 name: portfolio
-description: "A new Flutter project."
+description: "Portfolio of Aryan Trivedi."
 publish_to: 'none'
 version: 0.1.0
 
@@ -7,13 +7,10 @@ environment:
   sdk: ^3.7.2
 
 dependencies:
-  appwrite: ^17.0.1
   flutter:
     sdk: flutter
-  font_awesome_flutter: ^11.0.0
-  photo_view: ^0.15.0
+  http: ^1.7.0
   url_launcher: ^6.3.1
-  web: ^1.1.1
 
 dev_dependencies:
   flutter_test:
@@ -21,13 +18,14 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 
 flutter:
-  uses-material-design: true
   fonts:
-    - family: 'SpaceMono'
+    - family: Anybody
+      fonts:
+        - asset: assets/fonts/anybody.ttf
+    - family: SpaceMono
       fonts:
         - asset: assets/fonts/space-mono.ttf
-        - asset: assets/fonts/space-mono-bold.ttf
-          weight: 700
 
   assets:
-    - assets/fonts/
+    - assets/print/
+    - assets/data/
